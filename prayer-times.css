@@ -1,0 +1,193 @@
+/*
+    Material You New Tab — Prayer Times Widget
+    Responsive: desktop (under clock) | mobile portrait (under weather) | landscape
+*/
+
+/* ─── Desktop: widget sits inside leftDiv, full width under the clock ───────── */
+.prayer-times-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    width: 100%;               /* fills leftDiv width like the clock does */
+    margin-top: 14px;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+.prayer-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.prayer-icon {
+    opacity: 0.7;
+    flex-shrink: 0;
+    color: inherit;  /* inherits accent from MYNT theme */
+}
+
+#prayerWidgetTitle {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    flex: 1;
+}
+
+.prayer-next-label {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.5;
+    white-space: nowrap;
+}
+
+/* ─── Prayer rows ────────────────────────────────────────────────────────────── */
+.prayer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.prayer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 10px;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.prayer-item.prayer-past {
+    opacity: 0.35;
+}
+
+.prayer-item.prayer-next {
+    /* background applied dynamically by prayer-times.js to match MYNT accent colour */
+}
+
+.prayer-item.prayer-next .prayer-name,
+.prayer-item.prayer-next .prayer-time {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+.prayer-name {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.prayer-time {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+}
+
+/* ─── Footer / location label ────────────────────────────────────────────────── */
+.prayer-footer {
+    margin-top: 4px;
+}
+
+.prayer-location-label {
+    font-size: 10px;
+    opacity: 0.4;
+    display: block;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* ─── Settings dropdown ──────────────────────────────────────────────────────── */
+.prayer-select {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 28px 8px 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: var(--bgLightTint, rgba(255,255,255,0.18));
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23888' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    box-sizing: border-box;
+}
+
+.prayer-select:focus {
+    box-shadow: 0 0 0 2px currentColor;
+}
+
+/* ─── Loading pulse ──────────────────────────────────────────────────────────── */
+.prayer-item.prayer-loading .prayer-time {
+    opacity: 0.3;
+    animation: prayerPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes prayerPulse {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 0.7; }
+}
+
+/* ─── Mobile portrait: move widget below the weather card ───────────────────── */
+/*
+   On small screens MYNT stacks rightDiv above leftDiv (or vice versa).
+   We pull the widget out of leftDiv's natural flow and render it
+   after the weather section by using order on a flex container.
+   Since we can't easily move the DOM node, we instead use a wide
+   enough breakpoint to just make it look correct where it already sits.
+*/
+@media (max-width: 768px) {
+    .prayer-times-widget {
+        width: 100%;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        border-radius: 18px;
+        /* On mobile the leftDiv is below rightDiv, so this naturally
+           places the widget underneath the clock in that column.
+           The order trick below pushes it to appear after weather. */
+        order: 10;
+    }
+
+    /* Make leftDiv a column flex so order works */
+    #leftDiv {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Push clock and custom-text to top, prayer widget below */
+    #leftDiv .clock        { order: 1; }
+    #leftDiv .ttteexxtt   { order: 2; }
+    #leftDiv #prayerTimesWidget { order: 3; }
+}
+
+/* ─── Landscape mobile: widget sits beside/below weather, wider layout ──────── */
+@media (max-width: 900px) and (orientation: landscape) {
+    .prayer-times-widget {
+        width: 100%;
+        margin-top: 12px;
+        border-radius: 16px;
+    }
+
+    .prayer-item {
+        padding: 4px 8px;
+    }
+
+    .prayer-name,
+    .prayer-time {
+        font-size: 12px;
+    }
+}
